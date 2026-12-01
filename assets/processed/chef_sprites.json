@@ -1,0 +1,59 @@
+{
+  "cell": [
+    256,
+    420
+  ],
+  "frames": 6,
+  "sheets": {
+    "male_idle": {
+      "file": "chef_male_idle.png",
+      "fps": 4,
+      "loop": true
+    },
+    "male_walk_front": {
+      "file": "chef_male_walk_front.png",
+      "fps": 8,
+      "loop": true
+    },
+    "male_walk_back": {
+      "file": "chef_male_walk_back.png",
+      "fps": 8,
+      "loop": true
+    },
+    "male_cook": {
+      "file": "chef_male_cook.png",
+      "fps": 6,
+      "loop": true
+    },
+    "male_carry": {
+      "file": "chef_male_carry.png",
+      "fps": 8,
+      "loop": true
+    },
+    "female_idle": {
+      "file": "chef_female_idle.png",
+      "fps": 4,
+      "loop": true
+    },
+    "female_walk_front": {
+      "file": "chef_female_walk_front.png",
+      "fps": 8,
+      "loop": true
+    },
+    "female_walk_back": {
+      "file": "chef_female_walk_back.png",
+      "fps": 8,
+      "loop": true
+    },
+    "female_cook": {
+      "file": "chef_female_cook.png",
+      "fps": 6,
+      "loop": true
+    },
+    "female_carry": {
+      "file": "chef_female_carry.png",
+      "fps": 8,
+      "loop": true
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+ "star_exp_full": {
+  "file": "star_exp_full.png",
+  "w": 351,
+  "h": 114,
+  "bar": [
+   100,
+   1,
+   350,
+   72
+  ],
+  "dyn": 212
+ },
+ "star_exp_empty": {
+  "file": "star_exp_empty.png",
+  "w": 351,
+  "h": 114,
+  "bar": [
+   100,
+   1,
+   350,
+   72
+  ],
+  "dyn": 212
+ },
+ "coin_pill": {
+  "file": "coin_pill.png",
+  "w": 283,
+  "h": 90
+ },
+ "gem_pill": {
+  "file": "gem_pill.png",
+  "w": 322,
+  "h": 100
+ },
+ "btn_play": {
+  "file": "btn_play.png",
+  "w": 230,
+  "h": 147
+ },
+ "btn_shop": {
+  "file": "btn_shop.png",
+  "w": 169,
+  "h": 145
+ },
+ "btn_cook": {
+  "file": "btn_cook.png",
+  "w": 167,
+  "h": 144
+ },
+ "btn_restaurant": {
+  "file": "btn_restaurant.png",
+  "w": 166,
+  "h": 145
+ },
+ "btn_stats": {
+  "file": "btn_stats.png",
+  "w": 158,
+  "h": 144
+ },
+ "cooking_full": {
+  "file": "cooking_full.png",
+  "w": 419,
+  "h": 131,
+  "bar": [
+   125,
+   65,
+   388,
+   84
+  ],
+  "dyn": 125
+ },
+ "cooking_empty": {
+  "file": "cooking_empty.png",
+  "w": 419,
+  "h": 131,
+  "bar": [
+   125,
+   65,
+   388,
+   84
+  ],
+  "dyn": 125
+ },
+ "energy_full": {
+  "file": "energy_full.png",
+  "w": 256,
+  "h": 67,
+  "bar": [
+   42,
+   4,
+   242,
+   44
+  ],
+  "dyn": 42
+ },
+ "energy_empty": {
+  "file": "energy_empty.png",
+  "w": 256,
+  "h": 67,
+  "bar": [
+   42,
+   4,
+   242,
+   44
+  ],
+  "dyn": 42
+ },
+ "gear": {
+  "file": "gear.png",
+  "w": 85,
+  "h": 88
+ },
+ "btn_check": {
+  "file": "btn_check.png",
+  "w": 78,
+  "h": 73
+ },
+ "btn_x": {
+  "file": "btn_x.png",
+  "w": 77,
+  "h": 73
+ },
+ "panel_menu": {
+  "file": "panel_menu.png",
+  "w": 329,
+  "h": 276,
+  "xbtn": [
+   299.1294027565084,
+   32.91960183767228,
+   20.38903409571014
+  ]
+ },
+ "bubble_coin": {
+  "file": "bubble_coin.png",
+  "w": 121,
+  "h": 119
+ },
+ "bubble_alert": {
+  "file": "bubble_alert.png",
+  "w": 116,
+  "h": 123
+ }
+}

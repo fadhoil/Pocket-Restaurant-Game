@@ -1,0 +1,416 @@
+{
+  "meta": {
+    "version": "1.0",
+    "character": "female_chef",
+    "grid": {
+      "columns": 6,
+      "rows": 1
+    },
+    "sheet_size": {
+      "w": 1344,
+      "h": 768
+    },
+    "frame_size": {
+      "w": 224,
+      "h": 768
+    },
+    "flip_note": "Untuk hadap kiri (front-left / back-left), gunakan ctx.scale(-1, 1) pada Canvas HTML5."
+  },
+  "animations": {
+    "female_chef_idle_front_right": {
+      "image_file": "female_chef_idle_front_right.png",
+      "fps": 4,
+      "loop": true,
+      "frames": [
+        {
+          "index": 0,
+          "name": "female_chef_idle_front_right_00",
+          "x": 0,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 1,
+          "name": "female_chef_idle_front_right_01",
+          "x": 224,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 2,
+          "name": "female_chef_idle_front_right_02",
+          "x": 448,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 3,
+          "name": "female_chef_idle_front_right_03",
+          "x": 672,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 4,
+          "name": "female_chef_idle_front_right_04",
+          "x": 896,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 5,
+          "name": "female_chef_idle_front_right_05",
+          "x": 1120,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        }
+      ]
+    },
+    "female_chef_walk_front_right": {
+      "image_file": "female_chef_walk_front_right.png",
+      "fps": 8,
+      "loop": true,
+      "frames": [
+        {
+          "index": 0,
+          "name": "female_chef_walk_front_right_00",
+          "x": 0,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 1,
+          "name": "female_chef_walk_front_right_01",
+          "x": 224,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 2,
+          "name": "female_chef_walk_front_right_02",
+          "x": 448,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 3,
+          "name": "female_chef_walk_front_right_03",
+          "x": 672,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 4,
+          "name": "female_chef_walk_front_right_04",
+          "x": 896,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 5,
+          "name": "female_chef_walk_front_right_05",
+          "x": 1120,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        }
+      ]
+    },
+    "female_chef_walk_back_right": {
+      "image_file": "female_chef_walk_back_right.png",
+      "fps": 8,
+      "loop": true,
+      "frames": [
+        {
+          "index": 0,
+          "name": "female_chef_walk_back_right_00",
+          "x": 0,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 1,
+          "name": "female_chef_walk_back_right_01",
+          "x": 224,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 2,
+          "name": "female_chef_walk_back_right_02",
+          "x": 448,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 3,
+          "name": "female_chef_walk_back_right_03",
+          "x": 672,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 4,
+          "name": "female_chef_walk_back_right_04",
+          "x": 896,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 5,
+          "name": "female_chef_walk_back_right_05",
+          "x": 1120,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        }
+      ]
+    },
+    "female_chef_cook_front_right": {
+      "image_file": "female_chef_cook_front_right.png",
+      "fps": 8,
+      "loop": true,
+      "frames": [
+        {
+          "index": 0,
+          "name": "female_chef_cook_front_right_00",
+          "x": 0,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 1,
+          "name": "female_chef_cook_front_right_01",
+          "x": 224,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 2,
+          "name": "female_chef_cook_front_right_02",
+          "x": 448,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 3,
+          "name": "female_chef_cook_front_right_03",
+          "x": 672,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 4,
+          "name": "female_chef_cook_front_right_04",
+          "x": 896,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 5,
+          "name": "female_chef_cook_front_right_05",
+          "x": 1120,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        }
+      ]
+    },
+    "female_chef_carry_front_right": {
+      "image_file": "female_chef_carry_front_right.png",
+      "fps": 8,
+      "loop": true,
+      "frames": [
+        {
+          "index": 0,
+          "name": "female_chef_carry_front_right_00",
+          "x": 0,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 1,
+          "name": "female_chef_carry_front_right_01",
+          "x": 224,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 2,
+          "name": "female_chef_carry_front_right_02",
+          "x": 448,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 3,
+          "name": "female_chef_carry_front_right_03",
+          "x": 672,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 4,
+          "name": "female_chef_carry_front_right_04",
+          "x": 896,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        },
+        {
+          "index": 5,
+          "name": "female_chef_carry_front_right_05",
+          "x": 1120,
+          "y": 0,
+          "w": 224,
+          "h": 768,
+          "pivot": {
+            "x": 0.5,
+            "y": 0.88
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "frames": {
+    "npc_cowok_1_walk_FR_0": {
+      "frame": {"x": 0, "y": 0, "w": 160, "h": 240},
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {"x": 0, "y": 0, "w": 160, "h": 240},
+      "sourceSize": {"w": 160, "h": 240},
+      "anchor": {"x": 0.5, "y": 0.85}
+    },
+    "npc_cowok_1_walk_FR_1": {
+      "frame": {"x": 160, "y": 0, "w": 160, "h": 240},
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {"x": 0, "y": 0, "w": 160, "h": 240},
+      "sourceSize": {"w": 160, "h": 240},
+      "anchor": {"x": 0.5, "y": 0.85}
+    },
+    "npc_cowok_1_walk_FR_2": {
+      "frame": {"x": 320, "y": 0, "w": 160, "h": 240},
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {"x": 0, "y": 0, "w": 160, "h": 240},
+      "sourceSize": {"w": 160, "h": 240},
+      "anchor": {"x": 0.5, "y": 0.85}
+    },
+    "npc_cowok_1_walk_FR_3": {
+      "frame": {"x": 480, "y": 0, "w": 160, "h": 240},
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {"x": 0, "y": 0, "w": 160, "h": 240},
+      "sourceSize": {"w": 160, "h": 240},
+      "anchor": {"x": 0.5, "y": 0.85}
+    },
+    "npc_cowok_1_walk_FR_4": {
+      "frame": {"x": 640, "y": 0, "w": 160, "h": 240},
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {"x": 0, "y": 0, "w": 160, "h": 240},
+      "sourceSize": {"w": 160, "h": 240},
+      "anchor": {"x": 0.5, "y": 0.85}
+    },
+    "npc_cowok_1_walk_FR_5": {
+      "frame": {"x": 800, "y": 0, "w": 160, "h": 240},
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {"x": 0, "y": 0, "w": 160, "h": 240},
+      "sourceSize": {"w": 160, "h": 240},
+      "anchor": {"x": 0.5, "y": 0.85}
+    }
+  },
+  "meta": {
+    "app": "Manual Slicer",
+    "version": "1.0",
+    "image": "npc_cowok_1_walk_FR.png",
+    "format": "RGBA8888",
+    "size": {"w": 960, "h": 240},
+    "scale": "1"
+  }
+}

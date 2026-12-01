@@ -1,0 +1,158 @@
+{
+ "floor_checker": {
+  "file": "floor_checker.png",
+  "w": 306,
+  "h": 153
+ },
+ "floor_ceramic": {
+  "file": "floor_ceramic.png",
+  "w": 308,
+  "h": 154
+ },
+ "wall_cream_l": {
+  "file": "wall_cream_l.png",
+  "w": 216,
+  "h": 240,
+  "cap": [
+   16,
+   10
+  ]
+ },
+ "wall_cream_r": {
+  "file": "wall_cream_r.png",
+  "w": 216,
+  "h": 240,
+  "cap": [
+   10,
+   16
+  ]
+ },
+ "wall_window_l": {
+  "file": "wall_window_l.png",
+  "w": 151,
+  "h": 240,
+  "cap": [
+   16,
+   10
+  ]
+ },
+ "wall_window_r": {
+  "file": "wall_window_r.png",
+  "w": 151,
+  "h": 240,
+  "cap": [
+   10,
+   16
+  ]
+ },
+ "wall_door_l": {
+  "file": "wall_door_l.png",
+  "w": 150,
+  "h": 240,
+  "cap": [
+   16,
+   10
+  ]
+ },
+ "wall_door_r": {
+  "file": "wall_door_r.png",
+  "w": 150,
+  "h": 240,
+  "cap": [
+   10,
+   16
+  ]
+ },
+ "wall_brick_l": {
+  "file": "wall_brick_l.png",
+  "w": 498,
+  "h": 496,
+  "cap": [
+   36,
+   3
+  ]
+ },
+ "wall_brick_r": {
+  "file": "wall_brick_r.png",
+  "w": 498,
+  "h": 496,
+  "cap": [
+   3,
+   36
+  ]
+ },
+ "door_closed": {
+  "file": "door_closed.png",
+  "w": 154,
+  "h": 361,
+  "foot": [
+   77.0,
+   325.5
+  ]
+ },
+ "table": {
+  "file": "table.png",
+  "w": 171,
+  "h": 164
+ },
+ "chair": {
+  "file": "chair.png",
+  "w": 85,
+  "h": 134
+ },
+ "fridge": {
+  "file": "fridge.png",
+  "w": 106,
+  "h": 205
+ },
+ "plant_small": {
+  "file": "plant_small.png",
+  "w": 93,
+  "h": 140
+ },
+ "plant_big": {
+  "file": "plant_big.png",
+  "w": 102,
+  "h": 156
+ },
+ "plant_tall": {
+  "file": "plant_tall.png",
+  "w": 100,
+  "h": 147
+ },
+ "chalkboard": {
+  "file": "chalkboard.png",
+  "w": 101,
+  "h": 134
+ },
+ "planter": {
+  "file": "planter.png",
+  "w": 158,
+  "h": 126
+ },
+ "dessert_case": {
+  "file": "dessert_case.png",
+  "w": 184,
+  "h": 195
+ },
+ "stove_off": {
+  "file": "stove_off.png",
+  "w": 223,
+  "h": 280
+ },
+ "stove_flame": {
+  "file": "stove_flame.png",
+  "w": 222,
+  "h": 278
+ },
+ "stove_pot": {
+  "file": "stove_pot.png",
+  "w": 219,
+  "h": 300
+ },
+ "cashier": {
+  "file": "cashier.png",
+  "w": 232,
+  "h": 256
+ }
+}
