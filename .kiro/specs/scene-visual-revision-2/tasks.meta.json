@@ -1,0 +1,201 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Tulis `tools/slice_outdoor.py`": [
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796120425371
+      },
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796120463191
+      },
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796120735978
+      }
+    ],
+    "1.2 Jalankan skrip dan periksa hasilnya": [
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796120425425
+      },
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796120744352
+      },
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796121423206
+      }
+    ],
+    "2. Muat sprite outdoor di `load()` pada `js/play.js`": [
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796120425477
+      },
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796121436205
+      },
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796121513585
+      }
+    ],
+    "3.1 Ubah skema data ke `dir`": [
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796120425531
+      },
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796121522277
+      },
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796121591266
+      }
+    ],
+    "3.2 Render sprite berarah dan tombol Putar": [
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796120425595
+      },
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796121600835
+      },
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796121709319
+      }
+    ],
+    "4. Pindahkan pintu ke tengah dinding kiri": [
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796120425648
+      },
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796121728048
+      },
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796121794564
+      }
+    ],
+    "5. Dinding bata belakang setinggi penuh": [
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796120425696
+      },
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796121814688
+      },
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796121892286
+      }
+    ],
+    "6. Perbaiki celah dinding dan lantai": [
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796120425744
+      },
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796121903843
+      },
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796123127327
+      }
+    ],
+    "7.1 Ganti `tree()`/`drawRoad()` dengan `drawOutdoor()`": [
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796120425791
+      },
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796123146487
+      },
+      {
+        "executionId": "4478c4b0-67f9-4318-b9d4-6771bbda7bad",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796134906446
+      },
+      {
+        "executionId": "4478c4b0-67f9-4318-b9d4-6771bbda7bad",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796136669430
+      }
+    ],
+    "8. Checkpoint visual": [
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796120425842
+      },
+      {
+        "executionId": "4478c4b0-67f9-4318-b9d4-6771bbda7bad",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796136669657
+      },
+      {
+        "executionId": "4478c4b0-67f9-4318-b9d4-6771bbda7bad",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796136833584
+      }
+    ],
+    "1. Skrip pemotong sprite dan aset": [
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796121423259
+      }
+    ],
+    "3. Migrasi `flip` ke `dir` dan tombol Putar": [
+      {
+        "executionId": "1f95da7d-2d4b-4c12-b96e-435887af7720",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796121709371
+      }
+    ],
+    "7. Scene luar ruangan berbasis sprite": [
+      {
+        "executionId": "4478c4b0-67f9-4318-b9d4-6771bbda7bad",
+        "chatSessionId": "sess_633d5626-e624-4bca-a770-625fbf7ff93e",
+        "timestamp": 1796136669493
+      }
+    ]
+  }
+}

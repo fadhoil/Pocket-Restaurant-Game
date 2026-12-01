@@ -2,7 +2,7 @@
 (() => {
   const K = CONFIG.COLORS, FONT = CONFIG.FONT, W = CONFIG.W, H = CONFIG.H;
   // ---- room geometry: 7 columns (c) x 5 rows (r); kitchen = 3x3 block at the right-back corner ----
-  const G = { C: 7, R: 5, TW: 76, TH: 38, OX: 202, OY: 336, WALL_H: 128, DOOR_H: 104, SLAB: 10, WALK: 2.4, COOK: 4, COINS: 10, EXP: 8, CHEF: 0.32, START_COINS: 500 };
+  const G = { C: 7, R: 5, TW: 76, TH: 38, OX: 202, OY: 336, WALL_H: 128, BASE_H: 24, DOOR_H: 104, SLAB: 10, WALK: 2.4, COOK: 4, COINS: 10, EXP: 8, CHEF: 0.32, START_COINS: 500 };
   const KIT = { c0: 4, r1: 2 };                      // kitchen: c >= 4 and r <= 2
   const STOVE_STAND = { c: 4, r: 1 }, CASHIER_STAND = { c: 3, r: 4 };
   const SAVE_KEY = 'pr_save_v1';
@@ -25,9 +25,9 @@
     { type: 'dessert_case', spr: 'dessert_case', w: 80, price: 200, name: { id: 'Etalase', en: 'Display' } }
   ];
   const START_ITEMS = [
-    { type: 'table', c: 2, r: 1, flip: false }, { type: 'table', c: 1, r: 3, flip: false },
-    { type: 'chair', c: 1, r: 1, flip: true },    // faces +c (front-right), toward the table at (2,1)
-    { type: 'chair', c: 1, r: 2, flip: false }    // faces +r (front-left), toward the table at (1,3)
+    { type: 'table', c: 2, r: 1, dir: 0 }, { type: 'table', c: 1, r: 3, dir: 0 },
+    { type: 'chair', c: 1, r: 1, dir: 0 },    // dir 0 faces +c (front-right), toward the table at (2,1)
+    { type: 'chair', c: 1, r: 2, dir: 1 }     // dir 1 faces +r (front-left), toward the table at (1,3)
   ];
   // Wall runs. Pieces are listed in order of r (left wall) or c (back wall). cream/brick span 3 cells, window/door 2.
   const WALLS = {
@@ -63,15 +63,17 @@
   const T = () => TXT[st.lang];
 
   // ---- assets ----
-  const A = { chef: null, chefImg: {}, props: null, img: {}, ui: null, uiImg: {}, bg: null };
+  const A = { chef: null, chefImg: {}, props: null, outdoor: null, img: {}, ui: null, uiImg: {} };
   const loadImg = (src) => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => no(new Error('missing ' + src)); im.src = src; });
   async function load() {
     A.chef = await (await fetch('assets/processed/chef_sprites.json')).json();
     A.props = await (await fetch('assets/processed/props/props.json')).json();
     A.ui = await (await fetch('assets/processed/ui/ui.json')).json();
+    A.outdoor = await (await fetch('assets/processed/outdoor/outdoor.json')).json();
     await Promise.all([
       ...Object.entries(A.chef.sheets).map(async ([k, s]) => { A.chefImg[k] = await loadImg('assets/processed/' + s.file); }),
       ...Object.entries(A.props).map(async ([k, p]) => { A.img[k] = await loadImg('assets/processed/props/' + p.file); }),
+      ...Object.entries(A.outdoor).map(async ([k, p]) => { try { A.img[k] = await loadImg('assets/processed/outdoor/' + p.file); } catch (e) { /* sprite hilang: dilewati saat render (Req 3.8) */ } }),
       ...Object.entries(A.ui).map(async ([k, p]) => { A.uiImg[k] = await loadImg('assets/processed/ui/' + p.file); })
     ]);
   }
@@ -89,15 +91,22 @@
   for (let r = 0; r <= KIT.r1; r++) { edges.add(3 + ',' + r + '>' + 4 + ',' + r); edges.add(4 + ',' + r + '>' + 3 + ',' + r); }
   const blockedSet = (skip) => { const s = new Set(FIXED.map(o => o.c + ',' + o.r)); st.items.forEach(i => { if (i !== skip) s.add(i.c + ',' + i.r); }); return s; };
   const chefCell = () => ({ c: Math.round(st.chef.c), r: Math.round(st.chef.r) });
-  function newItem(type, c, r, flip) { return { uid: st.uid++, type, c, r, flip: !!flip }; }
+  const normDir = (d) => ((Math.trunc(Number(d)) || 0) % 4 + 4) % 4;
+  // legacy save: flip:true -> 0 (+c), flip:false -> 1 (+r); neither -> 0
+  function migrateDir(i) {
+    if (Number.isInteger(i.dir)) return normDir(i.dir);
+    if (typeof i.flip === 'boolean') return i.flip ? 0 : 1;
+    return 0;
+  }
+  function newItem(type, c, r, dir) { return { uid: st.uid++, type, c, r, dir: normDir(dir) }; }
   function saveGame() {
-    store.set(SAVE_KEY, JSON.stringify({ coins: st.coins, level: st.level, exp: st.exp, items: st.items.map(i => ({ type: i.type, c: i.c, r: i.r, flip: i.flip })) }));
+    store.set(SAVE_KEY, JSON.stringify({ coins: st.coins, level: st.level, exp: st.exp, items: st.items.map(i => ({ type: i.type, c: i.c, r: i.r, dir: i.dir })) }));
   }
   function loadGame() {
     let d = null; try { d = JSON.parse(store.get(SAVE_KEY, 'null')); } catch (e) { d = null; }
     const ok = d && Array.isArray(d.items) && d.items.every(i => spec(i.type) && Number.isInteger(i.c) && Number.isInteger(i.r));
     st.coins = ok ? d.coins : G.START_COINS; st.level = ok ? d.level : 1; st.exp = ok ? d.exp : 0;
-    st.items = (ok ? d.items : START_ITEMS).map(i => newItem(i.type, i.c, i.r, i.flip));
+    st.items = (ok ? d.items : START_ITEMS).map(i => newItem(i.type, i.c, i.r, migrateDir(i)));
   }
 
   // can an item stand on (c,r)? skip = the item being moved
@@ -119,7 +128,7 @@
     const sp = spec(type);
     if (st.coins < sp.price) return say(T().noMoney);
     const cell = freeCell(); if (!cell) return say(T().noSpace);
-    st.coins -= sp.price; const it = newItem(type, cell.c, cell.r, false); st.items.push(it); st.sel = it; st.panel = false; saveGame(); say(T().decorHint);
+    st.coins -= sp.price; const it = newItem(type, cell.c, cell.r, 0); st.items.push(it); st.sel = it; st.panel = false; saveGame(); say(T().decorHint);
   }
   function sellSel() {
     const it = st.sel; if (!it) return;
@@ -233,55 +242,35 @@
     text(label, r.x + r.w / 2, r.y + r.h * 0.79, px, '#fff', OUT); return r;
   }
 
-  // ---- outside: grass, road, trees ----
-  function buildGrass() {
-    const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
-    g.fillStyle = '#8FCB56'; g.fillRect(0, 0, W, H);
-    for (let r = -14; r < 20; r++) for (let q = -14; q < 20; q++) {
-      if ((q + r) % 2) continue;
-      const s = toScreen(q, r); g.fillStyle = '#97D25C'; g.beginPath();
-      g.moveTo(s.x, s.y - G.TH / 2); g.lineTo(s.x + G.TW / 2, s.y); g.lineTo(s.x, s.y + G.TH / 2); g.lineTo(s.x - G.TW / 2, s.y); g.closePath(); g.fill();
-    }
-    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    g.strokeStyle = '#6FAE3E'; g.lineWidth = 2; g.lineCap = 'round';
-    for (let i = 0; i < 70; i++) {   // grass tufts
-      const x = rnd() * W, y = rnd() * H; g.beginPath(); g.moveTo(x - 4, y); g.lineTo(x - 6, y - 7); g.moveTo(x, y); g.lineTo(x, y - 9); g.moveTo(x + 4, y); g.lineTo(x + 6, y - 7); g.stroke();
-    }
-    A.bg = c;
+  // ---- outside: sprite-based grass, sidewalk, road and decoration (Outdoor_Scene) ----
+  function safeSprite(name, fn) {                             // missing sprite or draw error never breaks the frame (Req 3.8)
+    try { if (A.img[name] && A.outdoor && A.outdoor[name]) fn(A.img[name], A.outdoor[name]); } catch (e) { /* skip this sprite */ }
+  }
+  const TILE_CY = 0.37;                                       // vertical centre of the top diamond, as a fraction of tile sprite height
+  function drawTile(name, c, r) {                             // slab tile centred on cell (c,r), scaled so the diamond meets its neighbours
+    safeSprite(name, (im, m) => { const s = toScreen(c, r), sc = (G.TW + 2) / m.w; ctx.drawImage(im, s.x - m.w * sc / 2, s.y - m.h * TILE_CY * sc, m.w * sc, m.h * sc); });
+  }
+  function drawFootSprite(name, c, r, sc) {                   // object whose foot point stands at grid position (c,r)
+    safeSprite(name, (im, m) => { const s = toScreen(c, r); ctx.drawImage(im, s.x - m.foot[0] * sc, s.y - m.foot[1] * sc, m.w * sc, m.h * sc); });
   }
   const quad = (a, b, c, d, fill, stroke) => {
     ctx.beginPath(); [a, b, c, d].forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); ctx.closePath();
     if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.lineWidth = 2; ctx.strokeStyle = stroke; ctx.stroke(); }
   };
   const P = (c, r) => toScreen(c, r);                         // continuous grid position (cell edges are at +-0.5)
-  function drawRoad() {                                       // runs along the left wall (the guest entrance side)
-    const r0 = -12, r1 = 16;
-    quad(P(-0.5, r0), P(-1.5, r0), P(-1.5, r1), P(-0.5, r1), '#D8D1C2', null);                    // sidewalk
-    quad(P(-1.5, r0), P(-1.62, r0), P(-1.62, r1), P(-1.5, r1), '#A89F8C', null);                  // curb
-    quad(P(-1.6, r0), P(-5.6, r0), P(-5.6, r1), P(-1.6, r1), '#5D6571', null);                    // asphalt
-    quad(P(-5.6, r0), P(-5.72, r0), P(-5.72, r1), P(-5.6, r1), '#A89F8C', null);
-    for (const cc of [-1.9, -5.3]) quad(P(cc, r0), P(cc - 0.08, r0), P(cc - 0.08, r1), P(cc, r1), '#EDEDED', null);   // edge lines
-    for (let r = r0; r < r1; r += 1.6) quad(P(-3.64, r), P(-3.56, r), P(-3.56, r + 0.9), P(-3.64, r + 0.9), '#F2C94C', null);   // centre dashes
-    for (let k = 0; k < 6; k++) { const c = -1.9 - 0.3 - k * 0.6; quad(P(c, 2.5), P(c - 0.35, 2.5), P(c - 0.35, 4.5), P(c, 4.5), 'rgba(255,255,255,.9)', null); } // zebra crossing at the door
-  }
-  function tree(x, y, s) {                                    // cartoon tree, base at (x,y)
-    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineWidth = 3; ctx.strokeStyle = K.ink; ctx.lineJoin = 'round';
-    ctx.fillStyle = 'rgba(43,29,20,.18)'; ctx.beginPath(); ctx.ellipse(0, 2, 26, 9, 0, 0, 7); ctx.fill();
-    ctx.fillStyle = '#8A5A33'; rr(-6, -34, 12, 36, 4); ctx.fill(); ctx.stroke();
-    [[-16, -46, 19, '#3E9A38'], [16, -46, 19, '#3E9A38'], [0, -66, 22, '#4DAE42'], [0, -42, 22, '#4DAE42']].forEach(([cx, cy, r, f]) => {
-      ctx.fillStyle = f; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill(); ctx.stroke(); });
-    ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.beginPath(); ctx.arc(-6, -72, 8, 0, 7); ctx.fill();
-    ctx.restore();
-  }
-  function bush(x, y, s) {
-    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineWidth = 3; ctx.strokeStyle = K.ink;
-    [[-11, -9, 11], [11, -9, 11], [0, -15, 13]].forEach(([cx, cy, r]) => { ctx.fillStyle = '#4DAE42'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill(); ctx.stroke(); });
-    ctx.restore();
-  }
-  const sceneryBack = () => { [[330, 205, 0.75], [420, 238, 0.8], [250, 190, 0.6]].forEach(([x, y, s]) => tree(x, y, s)); bush(448, 180, 1); bush(40, 120, 1); };
-  const sceneryFront = () => { tree(48, 572, 1.05); bush(104, 566, 1); tree(432, 560, 1.1); bush(376, 576, 0.9); bush(462, 586, 0.8); };
-
-  // ---- room ----
+  function drawOutdoor() {
+    ctx.fillStyle = '#8FCB56'; ctx.fillRect(0, 0, W, H);      // fallback colour if grass_base is missing
+    for (let s = -22; s <= 30; s++) for (let d = -14; d <= 14; d++) {   // painter's order: increasing c + r
+      if ((s + d) % 2) continue;
+      const c = (s + d) / 2, r = (s - d) / 2, p = toScreen(c, r);
+      if (p.x < -G.TW || p.x > W + G.TW || p.y < -40 || p.y > H + 80) continue;
+      drawTile(c === -1 ? 'sidewalk' : (c === -2 || c === -3) ? (r === 3 ? 'road_crossing' : 'road_straight') : 'grass_base', c, r);
+    }
+    [[6.5, -3.2], [9, -1.5], [-1.5, -4]].forEach(([c, r]) => drawFootSprite('tree_a', c, r, 0.2));
+    drawFootSprite('street_lamp', -0.7, -1, 0.24);
+    drawFootSprite('bench', -0.8, 6.5, 0.26);
+    drawFootSprite('trash_can', -0.8, 8, 0.28);
+  }  // ---- room ----
   function drawFloor() {
     for (let r = 0; r < G.R; r++) for (let c = 0; c < G.C; c++) {
       const s = toScreen(c, r), im = A.img[inKitchen(c, r) ? 'floor_ceramic' : 'floor_checker'];
@@ -299,22 +288,88 @@
     ctx.save(); ctx.transform(k, dy / sw, 0, d, a.x - k * sx0, a.y - G.WALL_H - (dy / sw) * sx0);
     ctx.drawImage(im, sx0, 0, Math.min(sw + (last ? 0 : 1), m.w - sx0), m.h, sx0, 0, Math.min(sw + (last ? 0 : 1), m.w - sx0), m.h); ctx.restore();
   }
+  // thin base strip replacing the brick wall body; its bottom edge sits on the wall base line a (same line wallPiece uses), height = BASE_H
+  function drawBaseStrip(side, a, dx, dy) {
+    const m = A.props && A.props['wall_brick_base_' + side], im = A.img['wall_brick_base_' + side];
+    if (!m || !im) {                                          // sprite missing: vector fallback with the same footprint
+      const b = { x: a.x + dx, y: a.y + dy };
+      quad({ x: a.x, y: a.y - G.BASE_H }, { x: b.x, y: b.y - G.BASE_H }, b, a, '#6B5544', K.ink);
+      return;
+    }
+    // every end is cut flat so it meets the neighbour / floor edge; only the left end of an 'l' strip (a free end) keeps its bevel
+    // the shared corner between the 'l' and 'r' strips overlaps by OV px so the transparent edge columns leave no seam
+    const OV = 1.5, f = dy / dx, ext = side === 'r' ? { x: -OV, y: -OV * f } : { x: 0, y: 0 };
+    a = { x: a.x + ext.x, y: a.y + ext.y }; dx += OV; dy += OV * f;
+    const [cl, cr] = m.cap, sx0 = side === 'l' ? 0 : cl, sx1 = m.w - cr, sw = sx1 - sx0, k = dx / sw, d = G.BASE_H / m.h;
+    ctx.save(); ctx.transform(k, dy / sw, 0, d, a.x - k * sx0, a.y - G.BASE_H - (dy / sw) * sx0);
+    ctx.drawImage(im, sx0, 0, sw, m.h, sx0, 0, sw, m.h); ctx.restore();
+  }
   const vtx = (c, r, v) => { const s = toScreen(c, r); return v === 'L' ? { x: s.x - G.TW / 2, y: s.y } : v === 'T' ? { x: s.x, y: s.y - G.TH / 2 } : { x: s.x + G.TW / 2, y: s.y }; };
+  // the cream wall's free end cap is bevelled upward; fill the notch between the cap bottom and the wall base line (sprite untouched)
+  const CAP_LIFT = 12, CAP_DROP = 11;
+  function capPatch(a, dx, dy) {
+    const m = A.props.wall_cream_l, w = m.cap[0] * dx / (m.w - m.cap[1]), s = dy / dx, L = CAP_LIFT;
+    if (!capPatch.fill) {                                     // sample the cap's own face colour once, so the patch always matches the sprite
+      const t = document.createElement('canvas').getContext('2d'); t.canvas.width = m.w; t.canvas.height = m.h; t.drawImage(A.img.wall_cream_l, 0, 0);
+      const p = t.getImageData(Math.round(m.cap[0] / 2), m.h - 24, 1, 1).data; capPatch.fill = `rgb(${p[0]},${p[1]},${p[2]})`;
+    }
+    const x0 = a.x + 2, x1 = a.x + w, p0 = { x: x0, y: a.y - L }, p1 = { x: x1, y: a.y - L + s * (x1 - a.x) }, p2 = { x: x1, y: a.y + s * w }, p3 = { x: x0, y: a.y };
+    quad(p0, p1, p2, p3, capPatch.fill, null);
+    ctx.lineWidth = 2; ctx.strokeStyle = "#0b0b0b"; ctx.beginPath(); ctx.moveTo(a.x + 2.3, a.y - L - 4); ctx.lineTo(a.x + 2.3, a.y + CAP_DROP); ctx.stroke();   // left outline continues the cap edge (starts inside the sprite's own line so no break; ends at the slab bottom)
+  }
+  // far (back) end of the left wall: the sprite's bevelled cap ends below the back wall's top corner; fill that triangle so both walls meet at one corner
+  function farCapPatch(a, dx, dy) {
+    const m = A.props.wall_cream_l, E = { x: a.x + dx, y: a.y + dy - G.WALL_H }, w = m.cap[1] * dx / m.w, s = G.TH / G.TW;
+    if (!farCapPatch.fill) {                                  // sample the sprite's top face colour: first opaque row in the middle, a few px down
+      const t = document.createElement('canvas').getContext('2d'); t.canvas.width = m.w; t.canvas.height = m.h; t.drawImage(A.img.wall_cream_l, 0, 0);
+      const col = t.getImageData(Math.round(m.w / 2), 0, 1, m.h).data; let y0 = 0; while (y0 < m.h && col[y0 * 4 + 3] < 250) y0++;
+      const p = t.getImageData(Math.round(m.w / 2), y0 + 5, 1, 1).data; farCapPatch.fill = `rgb(${p[0]},${p[1]},${p[2]})`;
+    }
+    // measured on the rendered scene: the bevel peak sits 14 px left of the wall end; the back wall's own corner starts 3 px left of it (backRun offset)
+    const pw = 14.2, jx = E.x - 3, p0 = { x: E.x - pw, y: E.y + pw * s + 1.4 }, p1 = { x: jx, y: E.y + 0.5 }, p2 = { x: jx, y: E.y + pw * s + 5.6 };
+    quad(p0, p1, p2, p2, farCapPatch.fill, null);
+    ctx.lineWidth = 2.2; ctx.strokeStyle = '#0b0b0b'; ctx.beginPath(); ctx.moveTo(p0.x - 0.3, p0.y + 0.2); ctx.lineTo(jx, E.y + 0.5); ctx.stroke();
+  }
   function leftRun(c, segs) {                                 // screen order = larger r first
     const o = segs.slice().sort((a, b) => b.s - a.s);
-    o.forEach((sg, i) => wallPiece(sg.spr, 'l', i === 0, i === o.length - 1, vtx(c, sg.s + sg.n - 1, 'L'), sg.n * G.TW / 2, -sg.n * G.TH / 2));
+    o.forEach((sg, i) => {
+      const a = vtx(c, sg.s + sg.n - 1, 'L'), dx = sg.n * G.TW / 2, dy = -sg.n * G.TH / 2;
+      if (sg.spr === 'wall_brick') drawBaseStrip('l', a, dx, dy);
+      else wallPiece(sg.spr, 'l', i === 0, i === o.length - 1, a, dx, dy);
+      if (sg.spr === 'wall_cream' && i === 0) capPatch(a, dx, dy);
+      if (sg.spr === 'wall_cream' && i === o.length - 1) farCapPatch(a, dx, dy);
+    });
   }
   function backRun(segs) {
-    segs.forEach((sg, i) => wallPiece(sg.spr, 'r', i === 0, i === segs.length - 1, vtx(sg.s, 0, 'T'), sg.n * G.TW / 2, sg.n * G.TH / 2));
+    segs.forEach((sg, i) => {
+      const a = vtx(sg.s, 0, 'T'), dx = sg.n * G.TW / 2, dy = sg.n * G.TH / 2;
+      if (i === 0) wallPiece(sg.spr, 'r', false, i === segs.length - 1, { x: a.x - 3, y: a.y - 1.5 }, dx + 3, dy + 1.5);
+      else wallPiece(sg.spr, 'r', false, i === segs.length - 1, a, dx, dy);   // first piece skips its left cap: the Cream_Wall end cap already closes the corner
+    });
   }
-  // closed entrance door seated on the base line of the left wall, centred on the boundary of rows 3 and 4
+  // closed entrance door seated on the base line of the left wall, centred on the boundary of rows 2 and 3
   function drawDoor() {
-    const m = A.props.door_closed, sc = G.DOOR_H / m.h, a = vtx(0, 4, 'L'), b = vtx(0, 3, 'T'), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    const m = A.props.door_closed, sc = G.DOOR_H / m.h, a = vtx(0, 3, 'L'), b = vtx(0, 2, 'T'), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
     ctx.drawImage(A.img.door_closed, mx - m.foot[0] * sc, my - m.foot[1] * sc, m.w * sc, m.h * sc);
   }
-  function drawProp(o, spr, flip) {
-    const s = toScreen(o.c, o.r), im = A.img[spr || o.spr], w = o.w, h = im.height * w / im.width;
-    ctx.save(); ctx.translate(s.x, s.y + w * 0.25); if (flip) ctx.scale(-1, 1); ctx.drawImage(im, -w / 2, -h, w, h); ctx.restore();
+  // direction index 0..3 = +c, +r, -c, -r; one real sprite per direction for chair and table, other types have a single sprite
+  const CHAIR_SPR = ['chair_0', 'chair_1', 'chair_2', 'chair_3'];
+  const TABLE_SPR = ['table_0', 'table_1', 'table_2', 'table_3'];
+  function furnitureSprite(type, dir) {
+    const d = normDir(dir);
+    if (type === 'chair') return CHAIR_SPR[d];
+    if (type === 'table') return TABLE_SPR[d];
+    return spec(type).spr;
+  }
+  function drawProp(o, spr) {
+    const s = toScreen(o.c, o.r), name = spr || o.spr, m = A.outdoor && A.outdoor[name];
+    if (m && A.img[name]) {   // directional sprite: foot point lands on the cell anchor for every direction
+      const sc = o.w / A.outdoor[name.replace(/_\d$/, '_0')].w;
+      ctx.drawImage(A.img[name], s.x - m.foot[0] * sc, s.y + o.w * 0.25 - m.foot[1] * sc, m.w * sc, m.h * sc);
+      return;
+    }
+    const im = A.img[name] || A.img[o.spr], w = o.w, h = im.height * w / im.width;
+    ctx.drawImage(im, s.x - w / 2, s.y + w * 0.25 - h, w, h);
   }
   function drawChef(ch) {
     const s = toScreen(ch.c, ch.r), f = ch.face;
@@ -329,8 +384,7 @@
   };
 
   function drawRoom() {
-    ctx.drawImage(A.bg, 0, 0, W, H);
-    drawRoad(); sceneryBack();
+    drawOutdoor();
     drawFloor();
     leftRun(0, WALLS.left); drawDoor(); backRun(WALLS.back);
     if (st.mode === 'decor' && st.sel) {                       // valid destinations
@@ -340,12 +394,11 @@
     if (st.target && st.mode === 'play') diamondAt(st.target.c, st.target.r, 0.7, null, K.gold, 3);
     const ch = st.chef, cooking = ch.state === 'cook';
     const items = FIXED.map(o => ({ c: o.c, d: o.c + o.r, fn: () => drawProp(o, o.id === 'stove' && cooking ? 'stove_pot' : null) }))
-      .concat(st.items.map(i => { const sp = spec(i.type); return { c: i.c, d: i.c + i.r, fn: () => drawProp({ c: i.c, r: i.r, spr: sp.spr, w: sp.w }, null, i.flip) }; }))
+      .concat(st.items.map(i => { const sp = spec(i.type); return { c: i.c, d: i.c + i.r, fn: () => drawProp({ c: i.c, r: i.r, spr: sp.spr, w: sp.w }, furnitureSprite(i.type, i.dir)) }; }))
       .concat([{ c: ch.c, d: ch.c + ch.r + 0.02, fn: () => drawChef(ch) }]).sort((a, b) => a.d - b.d);
     items.filter(i => i.c < KIT.c0 - 0.5).forEach(i => i.fn());   // dining side, behind the partition
     leftRun(KIT.c0, WALLS.part);
     items.filter(i => i.c >= KIT.c0 - 0.5).forEach(i => i.fn());
-    sceneryFront();
     if (cooking) {                                              // cooking bar above the chef
       const s = toScreen(ch.c, ch.r), sc = 0.3, w = A.uiImg.cooking_full.width * sc, x = s.x - w / 2, y = s.y - 150;
       uiBar('cooking', x, y, sc, ch.cookT / G.COOK); text(T().cooking, x + w * 0.53, y + 131 * sc * 0.22 + 2, 11, K.ink);
@@ -386,7 +439,7 @@
       ctx.save(); ctx.globalAlpha = on ? 1 : 0.4; rr(x, 716, 104, 52, 14); ctx.fillStyle = color; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = K.ink; ctx.stroke(); ctx.restore();
       text(label, x + 52, 743, 17, '#fff', K.ink); if (on) hits.push({ x, y: 716, w: 104, h: 52, fn });
     };
-    btn(22, T().rotate, K.blue, () => { it.flip = !it.flip; saveGame(); }, !!it);
+    btn(22, T().rotate, K.blue, () => { it.dir = ((it.dir ?? 0) + 1) % 4; saveGame(); }, !!it);
     btn(136, T().sell + (sp ? ' +' + Math.floor(sp.price / 2) : ''), K.red, sellSel, !!it);
     btn(250, T().catalog, '#B83FCF', () => { st.panel = true; });
     const r = ui('btn_check', 374, 704, 0.9, exitDecor); text(T().done2, r.x + r.w / 2, r.y + r.h + 14, 15, K.ink);
@@ -413,7 +466,7 @@
   }
 
   function drawStart() {
-    ctx.drawImage(A.bg, 0, 0, W, H);
+    ctx.fillStyle = '#8FCB56'; ctx.fillRect(0, 0, W, H);
     langToggle(W - 56, 14);
     text('Pocket', W / 2, 118, 64, K.gold, K.ink); text('Restaurant', W / 2, 184, 64, K.gold, K.ink);
     text(T().choose, W / 2, 262, 26, K.ink, '#ffffffaa');
@@ -432,7 +485,7 @@
     store.set('pr_gender', st.gender); loadGame(); st.chef = newChef(); st.target = null; st.mode = 'play'; st.panel = false; st.sel = null; st.scene = 'game';
   }
   window.PR_GAME = {                                          // test hooks
-    state: () => ({ scene: st.scene, mode: st.mode, panel: st.panel, coins: st.coins, level: st.level, exp: st.exp, items: st.items.map(i => ({ type: i.type, c: i.c, r: i.r, flip: i.flip })),
+    state: () => ({ scene: st.scene, mode: st.mode, panel: st.panel, coins: st.coins, level: st.level, exp: st.exp, items: st.items.map(i => ({ type: i.type, c: i.c, r: i.r, dir: i.dir })),
       chef: st.chef && { c: +st.chef.c.toFixed(2), r: +st.chef.r.toFixed(2), state: st.chef.state, carry: st.chef.carry } }),
     buy, validCell: (c, r) => validCell(c, r, st.sel), select: (n) => { st.sel = st.items[n] || null; }
   };
@@ -450,7 +503,7 @@
     requestAnimationFrame(frame);
   }
   load().then(() => {
-    buildGrass(); const g = store.get('pr_gender', ''); if (g === 'male' || g === 'female') st.gender = g;
+    const g = store.get('pr_gender', ''); if (g === 'male' || g === 'female') st.gender = g;
     requestAnimationFrame(frame);
   }).catch((e) => {
     ctx.fillStyle = K.paper; ctx.fillRect(0, 0, W, H); font(18); ctx.textAlign = 'center'; ctx.fillStyle = K.red;

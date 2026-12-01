@@ -81,6 +81,24 @@
    36
   ]
  },
+ "wall_brick_base_l": {
+  "file": "wall_brick_base_l.png",
+  "w": 498,
+  "h": 138,
+  "cap": [
+   36,
+   3
+  ]
+ },
+ "wall_brick_base_r": {
+  "file": "wall_brick_base_r.png",
+  "w": 498,
+  "h": 138,
+  "cap": [
+   3,
+   36
+  ]
+ },
  "door_closed": {
   "file": "door_closed.png",
   "w": 154,
